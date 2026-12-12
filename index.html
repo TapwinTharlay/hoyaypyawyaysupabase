@@ -1096,9 +1096,39 @@
 
         <div id="adminExtraGridCardsList" class="space-y-2.5"></div>
 
+        <!-- LEVEL 2 SUBPAGE BOOK/SECTION CARDS MANAGER (COVER IMAGE, TITLE, SUBTITLE, ADD, EDIT, DELETE) -->
+        <div class="bg-sky-50/60 rounded-2xl p-4 border border-sky-200/90 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-[#01579B] flex items-center gap-1.5">
+                <i class="fas fa-book"></i>
+                <span>အဆင့် (၂) စာအုပ်ကတ် / အပိုင်းကတ်များ စီမံခန့်ခွဲရန် (Cover ပုံ၊ ခေါင်းစဉ်၊ အညွှန်း)</span>
+              </p>
+              <p class="text-[11px] text-slate-600 mt-0.5">
+                Subpage အောက်ရှိ ကတ် (၁, ၂, ၃...) တစ်ခုချင်းစီ၏ မျက်နှာဖုံးပုံ (Cover Image)၊ ခေါင်းစဉ်နှင့် အညွှန်းစာသားတို့ကို ပြင်ဆင်ခြင်း၊ ကတ်အသစ်ထည့်ခြင်းနှင့် ဖျက်ခြင်း ပြုလုပ်နိုင်ပါသည်။
+              </p>
+            </div>
+            <button type="button" onclick="window.openAddNewSubPageCardSlotModal()"
+              class="px-3.5 py-2 rounded-xl bg-[#0288D1] hover:bg-[#0277BD] text-white text-xs font-bold shadow flex items-center gap-1.5 shrink-0 transition">
+              <i class="fas fa-plus-circle"></i>
+              <span>ကတ်အသစ် ထည့်မည်</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="adminLevel2CardsParentFilterSelect" class="text-xs font-bold text-slate-700 shrink-0">
+              Subpage ရွေးရန်:
+            </label>
+            <select id="adminLevel2CardsParentFilterSelect" onchange="window.handleAdminLevel2CardsParentChange()"
+              class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none mm-title"></select>
+          </div>
+
+          <div id="adminSubPageLevel2CardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
         <form onsubmit="window.handleAdminSubPageAddPostCard(event)" class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/80 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <p class="text-xs font-bold text-amber-900">အဆင့် (၂) ကတ်တစ်ခုချင်းစီအတွင်း တရားပိုဒ် / စာအုပ် အသစ်ထည့်ရန် (အကန့်အသတ်မရှိ)</p>
+            <p class="text-xs font-bold text-amber-900">အဆင့် (၃) ရွေးချယ်ထားသော ကတ်အတွင်း တရားပိုဒ် / စာအုပ် အသစ်ထည့်ရန် (အကန့်အသတ်မရှိ)</p>
             <span id="adminSelectedCardPostCountBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950">
               လက်ရှိ 0 ပုဒ် ရှိသည်
             </span>
@@ -1282,7 +1312,7 @@
 
   <!-- MODAL: ADD NEW SUBPAGE LEVEL-2 CARD SLOT -->
   <div id="addSubPageCardSlotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-[1px]">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
@@ -1290,7 +1320,7 @@
           </div>
           <div>
             <h3 class="mm-title font-bold text-base text-slate-800">အဆင့် (၂) ကတ်အသစ် ထည့်ရန်</h3>
-            <p class="text-[11px] text-slate-500">စာအုပ်ကတ် / အပိုင်းကတ် အသစ်တစ်ခု ထပ်ဖြည့်ပါ</p>
+            <p class="text-[11px] text-slate-500">စာအုပ်မျက်နှာဖုံးပုံ၊ ခေါင်းစဉ်နှင့် အညွှန်းစာသား ထည့်သွင်းပါ</p>
           </div>
         </div>
         <button type="button" onclick="window.closeAddNewSubPageCardSlotModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
@@ -1300,8 +1330,15 @@
 
       <form onsubmit="window.saveNewSubPageCardSlot(event)" class="space-y-3">
         <div>
+          <label for="newSubPageCardSlotParentSelect" class="block text-xs font-bold text-slate-700 mb-1">
+            ထည့်သွင်းမည့် Subpage စာမျက်နှာ
+          </label>
+          <select id="newSubPageCardSlotParentSelect"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#0288D1] px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 outline-none mm-title"></select>
+        </div>
+        <div>
           <label for="newSubPageCardSlotHeadingInput" class="block text-xs font-bold text-slate-700 mb-1">
-            ကတ် ခေါင်းစဉ် <span class="text-rose-500">*</span>
+            ကတ် ခေါင်းစဉ် (Title) <span class="text-rose-500">*</span>
           </label>
           <input id="newSubPageCardSlotHeadingInput" type="text" required
             placeholder="ဥပမာ - အပိုင်း (၄) သို့မဟုတ် စာအုပ်တွဲ (၁)"
@@ -1309,11 +1346,25 @@
         </div>
         <div>
           <label for="newSubPageCardSlotDetailInput" class="block text-xs font-bold text-slate-700 mb-1">
-            အညွှန်းစာသား / အကျဉ်းချုပ်
+            အညွှန်းစာသား / အကျဉ်းချုပ် (Subtitle)
           </label>
-          <input id="newSubPageCardSlotDetailInput" type="text"
+          <textarea id="newSubPageCardSlotDetailInput" rows="2"
             placeholder="ကတ်အကြောင်း အကျဉ်းချုပ်..."
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#0288D1] px-3 py-2 text-sm text-slate-800 outline-none mm-title" />
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#0288D1] p-2.5 text-sm text-slate-800 outline-none mm-text"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">
+            စာအုပ်မျက်နှာဖုံးပုံ (Cover Image - Supabase Storage)
+          </label>
+          <div class="flex items-center gap-2.5">
+            <label class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/50 hover:bg-sky-50 text-[#0288D1] font-semibold text-xs transition">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span id="newSubPageCardSlotImgLabel">Cover ပုံရွေးချယ်ရန် (Optional)</span>
+              <input id="newSubPageCardSlotImgInput" type="file" accept="image/*" onchange="window.handleNewSubPageCardSlotImageSelect(event)" class="hidden" />
+            </label>
+            <img id="newSubPageCardSlotImgPreview" src="" alt="Cover Preview"
+              class="hidden w-12 h-16 rounded-xl object-cover border border-slate-300 bg-white shrink-0" />
+          </div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="window.closeAddNewSubPageCardSlotModal()"
@@ -1323,6 +1374,77 @@
           <button type="submit"
             class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow transition">
             ကတ်အသစ် ထည့်မည်
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT SUBPAGE LEVEL-2 CARD COVER & INFO -->
+  <div id="editSubPageCardSlotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-[1px]">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-sky-100 text-[#0288D1] flex items-center justify-center text-lg">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div>
+            <h3 class="mm-title font-bold text-base text-slate-800">စာအုပ်ကတ် Cover နှင့် အချက်အလက် ပြင်ဆင်ရန်</h3>
+            <p class="text-[11px] text-slate-500">မျက်နှာဖုံးပုံ၊ ခေါင်းစဉ်နှင့် အညွှန်းစာသားတို့ကို ပြင်ဆင်ပါ</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.closeEditSubPageCardSlotModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form onsubmit="window.saveEditedSubPageCardSlot(event)" class="space-y-3">
+        <input type="hidden" id="editSubPageCardSlotParentId" value="" />
+        <input type="hidden" id="editSubPageCardSlotIndex" value="" />
+
+        <div>
+          <label for="editSubPageCardSlotHeadingInput" class="block text-xs font-bold text-slate-700 mb-1">
+            ကတ် ခေါင်းစဉ် (Title) <span class="text-rose-500">*</span>
+          </label>
+          <input id="editSubPageCardSlotHeadingInput" type="text" required
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#0288D1] px-3 py-2 text-sm text-slate-800 outline-none mm-title" />
+        </div>
+
+        <div>
+          <label for="editSubPageCardSlotDetailInput" class="block text-xs font-bold text-slate-700 mb-1">
+            အညွှန်းစာသား / အကျဉ်းချုပ် (Subtitle)
+          </label>
+          <textarea id="editSubPageCardSlotDetailInput" rows="2"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#0288D1] p-2.5 text-sm text-slate-800 outline-none mm-text"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">
+            စာအုပ်မျက်နှာဖုံးပုံ (Cover Image - Supabase Storage)
+          </label>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <label class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/50 hover:bg-sky-50 text-[#0288D1] font-semibold text-xs transition">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span id="editSubPageCardSlotImgLabel">Cover ပုံအသစ် ရွေးချယ်ရန်</span>
+              <input id="editSubPageCardSlotImgInput" type="file" accept="image/*" onchange="window.handleEditSubPageCardSlotImageSelect(event)" class="hidden" />
+            </label>
+            <img id="editSubPageCardSlotImgPreview" src="" alt="Cover Preview"
+              class="hidden w-12 h-16 rounded-xl object-cover border border-slate-300 bg-white shrink-0" />
+            <button type="button" onclick="window.clearEditSubPageCardSlotImage()"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold transition">
+              ပုံရှင်းရန်
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="window.closeEditSubPageCardSlotModal()"
+            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+            မလုပ်တော့ပါ
+          </button>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl bg-[#0288D1] hover:bg-[#0277BD] text-white text-xs sm:text-sm font-bold shadow transition">
+            သိမ်းဆည်းမည်
           </button>
         </div>
       </form>
@@ -2446,6 +2568,9 @@ with check (true);</pre>
     let pendingAdminSubPagePostImageDataUrl = "";
     let pendingEditSubPagePostImageDataUrl = "";
     let clearEditSubPagePostImageFlag = false;
+    let pendingNewSubPageCardSlotImageUrl = "";
+    let pendingEditSubPageCardSlotImageUrl = "";
+    let clearEditSubPageCardSlotImageFlag = false;
 
     function getAllCategories() {
       const mergedBuiltIns = CATEGORIES.map((cat) => ({
@@ -4295,9 +4420,11 @@ with check (true);</pre>
           ov && typeof ov.highlightsMap === "object" && ov.highlightsMap !== null
             ? ov.highlightsMap
             : {};
-        const baseHighlights = (item.highlights || []).map((h, idx) =>
-          ovHighlights[idx] ? { ...h, ...ovHighlights[idx] } : h
-        );
+        const deletedCardIndices = Array.isArray(ov.deletedCardIndices) ? ov.deletedCardIndices : [];
+        const baseHighlights = (item.highlights || [])
+          .map((h, idx) => ({ ...(ovHighlights[idx] ? { ...h, ...ovHighlights[idx] } : h), _origIdx: idx }))
+          .filter((h) => !deletedCardIndices.includes(h._origIdx))
+          .map(({ _origIdx, ...rest }) => rest);
         const extraHighlights = Array.isArray(customExtraSubPagePosts[item.id])
           ? customExtraSubPagePosts[item.id]
           : [];
@@ -4325,7 +4452,7 @@ with check (true);</pre>
 
     function getSubPageCardPostCount(card) {
       if (!card) return 0;
-      if (Array.isArray(card.posts) && card.posts.length > 0) {
+      if (Array.isArray(card.posts)) {
         return card.posts.length;
       }
       return (card.heading || card.detail) ? 1 : 0;
@@ -6043,6 +6170,19 @@ with check (true);</pre>
       const items = getAllExtraDrawerGridItems();
       const targetSel = document.getElementById("adminSubPageTargetSelect");
       const filterSel = document.getElementById("adminSubPagePdfFilterSelect");
+      const level2ParentSel = document.getElementById("adminLevel2CardsParentFilterSelect");
+      const modalParentSel = document.getElementById("newSubPageCardSlotParentSelect");
+
+      if (level2ParentSel) {
+        const prev = level2ParentSel.value;
+        level2ParentSel.innerHTML = items.map((i) => `<option value="${i.id}">${escapeHtml(i.title)}</option>`).join("");
+        if (prev && items.some((i) => i.id === prev)) level2ParentSel.value = prev;
+      }
+      if (modalParentSel) {
+        const prev = modalParentSel.value;
+        modalParentSel.innerHTML = items.map((i) => `<option value="${i.id}">${escapeHtml(i.title)}</option>`).join("");
+        if (prev && items.some((i) => i.id === prev)) modalParentSel.value = prev;
+      }
       if (targetSel) {
         const prev = targetSel.value;
         targetSel.innerHTML = items.map((i) => `<option value="${i.id}">${escapeHtml(i.title)}</option>`).join("");
@@ -6055,9 +6195,133 @@ with check (true);</pre>
           items.map((i) => `<option value="${i.id}">${escapeHtml(i.title)}</option>`).join("");
         filterSel.value = prev;
       }
+      window.renderAdminSubPageLevel2CardsList();
       window.populateAdminSubPageCardSlotSelect();
       window.populateAdminSubPageCardFilterSelect();
       window.renderAdminSubPagePostsPdfList();
+    };
+
+    window.handleAdminLevel2CardsParentChange = function () {
+      const level2ParentSel = document.getElementById("adminLevel2CardsParentFilterSelect");
+      const targetSel = document.getElementById("adminSubPageTargetSelect");
+      if (level2ParentSel && targetSel) {
+        targetSel.value = level2ParentSel.value;
+        window.populateAdminSubPageCardSlotSelect();
+      }
+      window.renderAdminSubPageLevel2CardsList();
+    };
+
+    window.selectSubPageCardForManagingPosts = function (parentId, cardIndex) {
+      const targetSel = document.getElementById("adminSubPageTargetSelect");
+      const slotSel = document.getElementById("adminSubPageCardSlotSelect");
+      const pdfFilterSel = document.getElementById("adminSubPagePdfFilterSelect");
+      const cardFilterSel = document.getElementById("adminSubPageCardFilterSelect");
+
+      if (targetSel) {
+        targetSel.value = parentId;
+        window.populateAdminSubPageCardSlotSelect();
+      }
+      if (slotSel) {
+        slotSel.value = String(cardIndex);
+        window.updateSelectedCardPostCountBadge();
+      }
+      if (pdfFilterSel) {
+        pdfFilterSel.value = parentId;
+        window.populateAdminSubPageCardFilterSelect();
+      }
+      if (cardFilterSel) {
+        cardFilterSel.value = String(cardIndex);
+      }
+      window.renderAdminSubPagePostsPdfList();
+      document.getElementById("adminSubPagePostTitleInput")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`ကတ် (${cardIndex + 1}) ကို ရွေးချယ်ပြီးပါပြီ`);
+    };
+
+    window.renderAdminSubPageLevel2CardsList = function () {
+      const listEl = document.getElementById("adminSubPageLevel2CardsList");
+      if (!listEl) return;
+      const items = getAllExtraDrawerGridItems();
+      const parentSel = document.getElementById("adminLevel2CardsParentFilterSelect");
+      const selectedParentId = parentSel?.value || items[0]?.id;
+      const parentItem = items.find((i) => i.id === selectedParentId) || items[0];
+
+      if (!parentItem) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 col-span-2 text-center py-3">Subpage မရှိသေးပါ။</p>`;
+        return;
+      }
+
+      const cards = Array.isArray(parentItem.highlights) ? parentItem.highlights : [];
+      const fallbackCover = parentItem.image || getCategoryImageDataUrl(CATEGORIES[0]);
+
+      if (cards.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-2 bg-white rounded-xl p-4 text-center border border-slate-200/80 space-y-2">
+            <p class="text-xs text-slate-500">ဤ Subpage တွင် စာအုပ်ကတ် / အပိုင်းကတ် မရှိသေးပါ။</p>
+            <button type="button" onclick="window.openAddNewSubPageCardSlotModal()"
+              class="px-3.5 py-1.5 rounded-lg bg-[#0288D1] text-white text-xs font-bold">
+              + ပထမဆုံး ကတ်အသစ် ထည့်မည်
+            </button>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = cards
+        .map((card, cIdx) => {
+          const postCount = getSubPageCardPostCount(card);
+          const coverSrc = card.image || fallbackCover;
+          return `
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs flex flex-col justify-between gap-2.5">
+            <div class="flex items-start gap-2.5">
+              <div class="relative w-14 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shrink-0 group">
+                <img src="${coverSrc}" alt="${escapeHtml(card.heading || "")}" class="w-full h-full object-cover" />
+                <label class="cursor-pointer absolute inset-x-0 bottom-0 bg-slate-900/75 hover:bg-slate-900/90 text-white text-[9px] font-bold py-0.5 text-center transition"
+                  title="Cover ပုံ တိုက်ရိုက်ချိန်းရန်">
+                  <i class="fas fa-camera"></i> ပုံချိန်း
+                  <input type="file" accept="image/*" onchange="window.quickChangeSubPageCardCoverImage('${parentItem.id}', ${cIdx}, event)" class="hidden" />
+                </label>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-[#0288D1]">
+                    ကတ် (${cIdx + 1})
+                  </span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                    ${postCount} ပုဒ်
+                  </span>
+                </div>
+                <h4 class="mm-title text-xs sm:text-sm font-bold text-slate-900 line-clamp-2 mt-1">
+                  ${escapeHtml(card.heading || "ခေါင်းစဉ်မရှိသေးပါ")}
+                </h4>
+                <p class="text-[11px] text-slate-500 line-clamp-2 mt-0.5 mm-text">
+                  ${escapeHtml(card.detail || "အညွှန်းစာသား မရှိသေးပါ")}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5 flex-wrap">
+              <button type="button" onclick="window.selectSubPageCardForManagingPosts('${parentItem.id}', ${cIdx})"
+                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-bold flex items-center gap-1 transition"
+                title="ဤကတ်ထဲသို့ တရားပိုဒ်/စာအုပ် ထည့်ရန်">
+                <i class="fas fa-folder-open"></i>
+                <span>ပို့စ်များ (${postCount})</span>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="window.openEditSubPageCardSlotModal('${parentItem.id}', ${cIdx})"
+                  class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0288D1] border border-sky-200 text-[11px] font-bold flex items-center gap-1 transition"
+                  title="ကတ် Cover နှင့် ခေါင်းစဉ် ပြင်ရန်">
+                  <i class="fas fa-edit"></i>
+                  <span>ပြင်ရန်</span>
+                </button>
+                <button type="button" onclick="window.deleteSubPageLevel2Card('${parentItem.id}', ${cIdx})"
+                  class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition"
+                  title="ကတ် ဖျက်ရန်">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
     };
 
     window.populateAdminSubPageCardSlotSelect = function () {
@@ -6138,12 +6402,370 @@ with check (true);</pre>
     };
 
     window.openAddNewSubPageCardSlotModal = function () {
+      const level2ParentSel = document.getElementById("adminLevel2CardsParentFilterSelect");
+      const targetSel = document.getElementById("adminSubPageTargetSelect");
+      const modalParentSel = document.getElementById("newSubPageCardSlotParentSelect");
+      if (modalParentSel) {
+        modalParentSel.value = level2ParentSel?.value || targetSel?.value || modalParentSel.value;
+      }
+      pendingNewSubPageCardSlotImageUrl = "";
+      const prev = document.getElementById("newSubPageCardSlotImgPreview");
+      const lbl = document.getElementById("newSubPageCardSlotImgLabel");
+      if (prev) {
+        prev.src = "";
+        prev.classList.add("hidden");
+      }
+      if (lbl) lbl.textContent = "Cover ပုံရွေးချယ်ရန် (Optional)";
+
       const modal = document.getElementById("addSubPageCardSlotModal");
       if (modal) {
         modal.classList.remove("hidden");
         modal.classList.add("flex");
       }
       setTimeout(() => document.getElementById("newSubPageCardSlotHeadingInput")?.focus(), 40);
+    };
+
+    window.closeAddNewSubPageCardSlotModal = function () {
+      const modal = document.getElementById("addSubPageCardSlotModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    };
+
+    window.handleNewSubPageCardSlotImageSelect = async function (event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      showImageUploadingToast(true);
+      try {
+        const publicUrl = await uploadImageToSupabaseStorage(file, "subpage_cards");
+        pendingNewSubPageCardSlotImageUrl = publicUrl;
+        const prev = document.getElementById("newSubPageCardSlotImgPreview");
+        const lbl = document.getElementById("newSubPageCardSlotImgLabel");
+        if (prev) {
+          prev.src = publicUrl;
+          prev.classList.remove("hidden");
+        }
+        if (lbl) lbl.textContent = file.name;
+        showToast("Cover ပုံတင်ပြီးပါပြီ!");
+      } catch (err) {
+        compressFileToDataUrl(file, (dataUrl) => {
+          pendingNewSubPageCardSlotImageUrl = dataUrl;
+          const prev = document.getElementById("newSubPageCardSlotImgPreview");
+          const lbl = document.getElementById("newSubPageCardSlotImgLabel");
+          if (prev) {
+            prev.src = dataUrl;
+            prev.classList.remove("hidden");
+          }
+          if (lbl) lbl.textContent = file.name;
+        });
+      }
+    };
+
+    window.saveNewSubPageCardSlot = async function (event) {
+      event.preventDefault();
+      const parentId =
+        document.getElementById("newSubPageCardSlotParentSelect")?.value ||
+        document.getElementById("adminSubPageTargetSelect")?.value;
+      const heading = (document.getElementById("newSubPageCardSlotHeadingInput")?.value || "").trim();
+      const detail = (document.getElementById("newSubPageCardSlotDetailInput")?.value || "").trim();
+      if (!parentId || !heading) return;
+
+      const coverUrl = pendingNewSubPageCardSlotImageUrl
+        ? await migrateImageValueForCloud(pendingNewSubPageCardSlotImageUrl, "subpage_cards")
+        : "";
+
+      if (!Array.isArray(customExtraSubPagePosts[parentId])) {
+        customExtraSubPagePosts[parentId] = [];
+      }
+      customExtraSubPagePosts[parentId].push({
+        heading,
+        detail,
+        image: coverUrl,
+        posts: []
+      });
+
+      saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
+      syncAllAppConfigToCloud({ customExtraSubPagePosts });
+
+      event.target.reset();
+      pendingNewSubPageCardSlotImageUrl = "";
+      window.closeAddNewSubPageCardSlotModal();
+
+      const level2ParentSel = document.getElementById("adminLevel2CardsParentFilterSelect");
+      const targetSel = document.getElementById("adminSubPageTargetSelect");
+      if (level2ParentSel) level2ParentSel.value = parentId;
+      if (targetSel) targetSel.value = parentId;
+
+      window.renderAdminSubPageLevel2CardsList();
+      window.populateAdminSubPageCardSlotSelect();
+      window.populateAdminSubPageCardFilterSelect();
+
+      const item = getAllExtraDrawerGridItems().find((i) => i.id === parentId);
+      const newSlotIdx = Math.max(0, (item?.highlights?.length || 1) - 1);
+      const slotSel = document.getElementById("adminSubPageCardSlotSelect");
+      if (slotSel) slotSel.value = String(newSlotIdx);
+      window.updateSelectedCardPostCountBadge();
+      window.renderAdminSubPagePostsPdfList();
+      refreshAllViews();
+      showToast(`「${heading}」 ကတ်အသစ် ထည့်သွင်းပြီးပါပြီ!`);
+    };
+
+    function resolveLevel2CardStorageLocation(parentId, visibleCardIndex) {
+      const defaultItem = DEFAULT_EXTRA_DRAWER_GRID_ITEMS.find((d) => d.id === parentId);
+      const customItemIdx = customExtraGridItems.findIndex((c) => c.id === parentId);
+
+      if (defaultItem) {
+        const ov = extraGridOverrides[parentId] || {};
+        const deletedCardIndices = Array.isArray(ov.deletedCardIndices) ? ov.deletedCardIndices : [];
+        const activeBaseIndices = (defaultItem.highlights || [])
+          .map((_, idx) => idx)
+          .filter((idx) => !deletedCardIndices.includes(idx));
+
+        if (visibleCardIndex < activeBaseIndices.length) {
+          return {
+            sourceType: "defaultBase",
+            origBaseIdx: activeBaseIndices[visibleCardIndex]
+          };
+        }
+        return {
+          sourceType: "customExtra",
+          customOffset: visibleCardIndex - activeBaseIndices.length
+        };
+      }
+
+      if (customItemIdx !== -1) {
+        const customParent = customExtraGridItems[customItemIdx];
+        const baseCount = Array.isArray(customParent.highlights) ? customParent.highlights.length : 0;
+        if (visibleCardIndex < baseCount) {
+          return {
+            sourceType: "customParentBase",
+            customItemIdx,
+            origBaseIdx: visibleCardIndex
+          };
+        }
+        return {
+          sourceType: "customExtra",
+          customOffset: visibleCardIndex - baseCount
+        };
+      }
+
+      return null;
+    }
+
+    function updateLevel2CardMetadata(parentId, visibleCardIndex, updaterFn) {
+      const loc = resolveLevel2CardStorageLocation(parentId, visibleCardIndex);
+      if (!loc) return;
+
+      if (loc.sourceType === "defaultBase") {
+        const defaultItem = DEFAULT_EXTRA_DRAWER_GRID_ITEMS.find((d) => d.id === parentId);
+        const prevOv = extraGridOverrides[parentId] || {};
+        const prevHighlightsMap =
+          prevOv && typeof prevOv.highlightsMap === "object" && prevOv.highlightsMap !== null
+            ? prevOv.highlightsMap
+            : {};
+        const origCard = defaultItem.highlights[loc.origBaseIdx] || {};
+        const currentMerged = { ...origCard, ...(prevHighlightsMap[loc.origBaseIdx] || {}) };
+        prevHighlightsMap[loc.origBaseIdx] = updaterFn(currentMerged);
+        extraGridOverrides[parentId] = {
+          ...prevOv,
+          highlightsMap: prevHighlightsMap
+        };
+        saveExtraGridOverridesToLocalStorage(extraGridOverrides);
+      } else if (loc.sourceType === "customParentBase") {
+        const origCard = customExtraGridItems[loc.customItemIdx].highlights[loc.origBaseIdx] || {};
+        customExtraGridItems[loc.customItemIdx].highlights[loc.origBaseIdx] = updaterFn(origCard);
+        saveCustomExtraGridItemsToLocalStorage(customExtraGridItems);
+      } else if (loc.sourceType === "customExtra") {
+        if (Array.isArray(customExtraSubPagePosts[parentId]) && customExtraSubPagePosts[parentId][loc.customOffset]) {
+          customExtraSubPagePosts[parentId][loc.customOffset] = updaterFn(
+            customExtraSubPagePosts[parentId][loc.customOffset]
+          );
+          saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
+        }
+      }
+    }
+
+    window.quickChangeSubPageCardCoverImage = async function (parentId, visibleCardIndex, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      showImageUploadingToast(true);
+      try {
+        const publicUrl = await uploadImageToSupabaseStorage(file, "subpage_cards");
+        updateLevel2CardMetadata(parentId, visibleCardIndex, (cardObj) => ({
+          ...cardObj,
+          image: publicUrl
+        }));
+        syncAllAppConfigToCloud({
+          extraGridOverrides,
+          customExtraGridItems,
+          customExtraSubPagePosts
+        });
+        window.renderAdminSubPageLevel2CardsList();
+        window.renderAdminSubPagePostsPdfList();
+        refreshAllViews();
+        showToast("စာအုပ်ကတ် Cover ပုံ ပြောင်းလဲပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Cover ပုံတင်ရာတွင် အခက်အခဲရှိပါသည်");
+      }
+      event.target.value = "";
+    };
+
+    window.openEditSubPageCardSlotModal = function (parentId, visibleCardIndex) {
+      const allItems = getAllExtraDrawerGridItems();
+      const parentItem = allItems.find((i) => i.id === parentId);
+      if (!parentItem) return;
+      const card = (parentItem.highlights || [])[visibleCardIndex];
+      if (!card) return;
+
+      document.getElementById("editSubPageCardSlotParentId").value = parentId;
+      document.getElementById("editSubPageCardSlotIndex").value = String(visibleCardIndex);
+      document.getElementById("editSubPageCardSlotHeadingInput").value = card.heading || "";
+      document.getElementById("editSubPageCardSlotDetailInput").value = card.detail || "";
+
+      pendingEditSubPageCardSlotImageUrl = "";
+      clearEditSubPageCardSlotImageFlag = false;
+      const prev = document.getElementById("editSubPageCardSlotImgPreview");
+      const lbl = document.getElementById("editSubPageCardSlotImgLabel");
+      if (card.image && prev) {
+        prev.src = card.image;
+        prev.classList.remove("hidden");
+        if (lbl) lbl.textContent = "လက်ရှိ Cover ပုံ (အသစ်ချိန်းရန် နှိပ်ပါ)";
+      } else if (prev) {
+        prev.src = "";
+        prev.classList.add("hidden");
+        if (lbl) lbl.textContent = "Cover ပုံအသစ် ရွေးချယ်ရန်";
+      }
+
+      const modal = document.getElementById("editSubPageCardSlotModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    };
+
+    window.closeEditSubPageCardSlotModal = function () {
+      const modal = document.getElementById("editSubPageCardSlotModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    };
+
+    window.handleEditSubPageCardSlotImageSelect = async function (event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      showImageUploadingToast(true);
+      try {
+        const publicUrl = await uploadImageToSupabaseStorage(file, "subpage_cards");
+        pendingEditSubPageCardSlotImageUrl = publicUrl;
+        clearEditSubPageCardSlotImageFlag = false;
+        const prev = document.getElementById("editSubPageCardSlotImgPreview");
+        const lbl = document.getElementById("editSubPageCardSlotImgLabel");
+        if (prev) {
+          prev.src = publicUrl;
+          prev.classList.remove("hidden");
+        }
+        if (lbl) lbl.textContent = file.name;
+        showToast("Cover ပုံတင်ပြီးပါပြီ!");
+      } catch (err) {
+        compressFileToDataUrl(file, (dataUrl) => {
+          pendingEditSubPageCardSlotImageUrl = dataUrl;
+          clearEditSubPageCardSlotImageFlag = false;
+          const prev = document.getElementById("editSubPageCardSlotImgPreview");
+          const lbl = document.getElementById("editSubPageCardSlotImgLabel");
+          if (prev) {
+            prev.src = dataUrl;
+            prev.classList.remove("hidden");
+          }
+          if (lbl) lbl.textContent = file.name;
+        });
+      }
+    };
+
+    window.clearEditSubPageCardSlotImage = function () {
+      pendingEditSubPageCardSlotImageUrl = "";
+      clearEditSubPageCardSlotImageFlag = true;
+      const prev = document.getElementById("editSubPageCardSlotImgPreview");
+      const lbl = document.getElementById("editSubPageCardSlotImgLabel");
+      if (prev) {
+        prev.src = "";
+        prev.classList.add("hidden");
+      }
+      if (lbl) lbl.textContent = "Cover ပုံ ဖယ်ရှားထားသည်";
+    };
+
+    window.saveEditedSubPageCardSlot = async function (event) {
+      event.preventDefault();
+      const parentId = document.getElementById("editSubPageCardSlotParentId")?.value;
+      const visibleCardIndex = Number(document.getElementById("editSubPageCardSlotIndex")?.value);
+      const heading = (document.getElementById("editSubPageCardSlotHeadingInput")?.value || "").trim();
+      const detail = (document.getElementById("editSubPageCardSlotDetailInput")?.value || "").trim();
+      if (!parentId || Number.isNaN(visibleCardIndex) || !heading) return;
+
+      const uploadedUrl = pendingEditSubPageCardSlotImageUrl
+        ? await migrateImageValueForCloud(pendingEditSubPageCardSlotImageUrl, "subpage_cards")
+        : "";
+
+      updateLevel2CardMetadata(parentId, visibleCardIndex, (cardObj) => ({
+        ...cardObj,
+        heading,
+        detail,
+        image: clearEditSubPageCardSlotImageFlag ? "" : uploadedUrl || cardObj.image || ""
+      }));
+
+      syncAllAppConfigToCloud({
+        extraGridOverrides,
+        customExtraGridItems,
+        customExtraSubPagePosts
+      });
+
+      window.closeEditSubPageCardSlotModal();
+      window.renderAdminSubPageLevel2CardsList();
+      window.populateAdminSubPageCardSlotSelect();
+      window.populateAdminSubPageCardFilterSelect();
+      window.renderAdminSubPagePostsPdfList();
+      refreshAllViews();
+      showToast("စာအုပ်ကတ် Cover နှင့် အချက်အလက်များ သိမ်းဆည်းပြီးပါပြီ!");
+    };
+
+    window.deleteSubPageLevel2Card = function (parentId, visibleCardIndex) {
+      const loc = resolveLevel2CardStorageLocation(parentId, visibleCardIndex);
+      if (!loc) return;
+
+      if (loc.sourceType === "defaultBase") {
+        const prevOv = extraGridOverrides[parentId] || {};
+        const prevDeleted = Array.isArray(prevOv.deletedCardIndices) ? [...prevOv.deletedCardIndices] : [];
+        if (!prevDeleted.includes(loc.origBaseIdx)) {
+          prevDeleted.push(loc.origBaseIdx);
+        }
+        extraGridOverrides[parentId] = {
+          ...prevOv,
+          deletedCardIndices: prevDeleted
+        };
+        saveExtraGridOverridesToLocalStorage(extraGridOverrides);
+      } else if (loc.sourceType === "customParentBase") {
+        customExtraGridItems[loc.customItemIdx].highlights.splice(loc.origBaseIdx, 1);
+        saveCustomExtraGridItemsToLocalStorage(customExtraGridItems);
+      } else if (loc.sourceType === "customExtra") {
+        if (Array.isArray(customExtraSubPagePosts[parentId])) {
+          customExtraSubPagePosts[parentId].splice(loc.customOffset, 1);
+          saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
+        }
+      }
+
+      syncAllAppConfigToCloud({
+        extraGridOverrides,
+        customExtraGridItems,
+        customExtraSubPagePosts
+      });
+
+      window.renderAdminSubPageLevel2CardsList();
+      window.populateAdminSubPageCardSlotSelect();
+      window.populateAdminSubPageCardFilterSelect();
+      window.renderAdminSubPagePostsPdfList();
+      refreshAllViews();
+      showToast("စာအုပ်ကတ်ကို ဖျက်ပစ်ပြီးပါပြီ");
     };
 
     window.closeAddNewSubPageCardSlotModal = function () {
@@ -6219,110 +6841,43 @@ with check (true);</pre>
     };
 
     function appendPostToSubPageCardSlot(parentId, cardIndex, newPostObj, cardDetailOverride = "", cardImageOverride = "") {
-      const defaultItem = DEFAULT_EXTRA_DRAWER_GRID_ITEMS.find((d) => d.id === parentId);
-      const customItemIdx = customExtraGridItems.findIndex((c) => c.id === parentId);
+      const loc = resolveLevel2CardStorageLocation(parentId, cardIndex);
 
-      if (defaultItem) {
-        const baseCount = Array.isArray(defaultItem.highlights) ? defaultItem.highlights.length : 0;
-        if (cardIndex < baseCount) {
-          const prevOv = extraGridOverrides[parentId] || {};
-          const prevHighlightsMap =
-            prevOv && typeof prevOv.highlightsMap === "object" && prevOv.highlightsMap !== null
-              ? prevOv.highlightsMap
-              : {};
-          const origCard = defaultItem.highlights[cardIndex] || {};
-          const mergedCard = { ...origCard, ...(prevHighlightsMap[cardIndex] || {}) };
-          const existingPosts =
-            Array.isArray(mergedCard.posts) && mergedCard.posts.length > 0
-              ? [...mergedCard.posts]
-              : origCard.heading || origCard.detail
-                ? [
-                    {
-                      title: origCard.heading || "တရားပိုဒ် (၁)",
-                      detail: origCard.detail || "",
-                      fileName: "dhamma_note.txt",
-                      content: origCard.detail || ""
-                    }
-                  ]
-                : [];
-
-          existingPosts.push(newPostObj);
-
-          prevHighlightsMap[cardIndex] = {
-            ...mergedCard,
-            detail: cardDetailOverride || mergedCard.detail || "",
-            image: cardImageOverride || mergedCard.image || "",
-            posts: existingPosts
-          };
-
-          extraGridOverrides[parentId] = {
-            ...prevOv,
-            highlightsMap: prevHighlightsMap
-          };
-          saveExtraGridOverridesToLocalStorage(extraGridOverrides);
-        } else {
-          const customCardOffset = cardIndex - baseCount;
-          if (!Array.isArray(customExtraSubPagePosts[parentId])) {
-            customExtraSubPagePosts[parentId] = [];
-          }
-          if (!customExtraSubPagePosts[parentId][customCardOffset]) {
-            customExtraSubPagePosts[parentId][customCardOffset] = {
-              heading: newPostObj.title,
-              detail: cardDetailOverride || newPostObj.detail || "",
-              image: cardImageOverride || newPostObj.image || "",
-              posts: []
-            };
-          }
-          const targetCard = customExtraSubPagePosts[parentId][customCardOffset];
-          const updatedPosts = Array.isArray(targetCard.posts) ? [...targetCard.posts] : [];
-          updatedPosts.push(newPostObj);
-          customExtraSubPagePosts[parentId][customCardOffset] = {
-            ...targetCard,
-            detail: cardDetailOverride || targetCard.detail || "",
-            image: cardImageOverride || targetCard.image || "",
-            posts: updatedPosts
-          };
-          saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
+      if (!loc) {
+        if (!Array.isArray(customExtraSubPagePosts[parentId])) {
+          customExtraSubPagePosts[parentId] = [];
         }
-      } else if (customItemIdx !== -1) {
-        const customParent = customExtraGridItems[customItemIdx];
-        const baseCount = Array.isArray(customParent.highlights) ? customParent.highlights.length : 0;
-        if (cardIndex < baseCount) {
-          const targetCard = customParent.highlights[cardIndex];
-          const updatedPosts = Array.isArray(targetCard.posts) ? [...targetCard.posts] : [];
-          updatedPosts.push(newPostObj);
-          customExtraGridItems[customItemIdx].highlights[cardIndex] = {
-            ...targetCard,
-            detail: cardDetailOverride || targetCard.detail || "",
-            image: cardImageOverride || targetCard.image || "",
-            posts: updatedPosts
-          };
-          saveCustomExtraGridItemsToLocalStorage(customExtraGridItems);
-        } else {
-          const customCardOffset = cardIndex - baseCount;
-          if (!Array.isArray(customExtraSubPagePosts[parentId])) {
-            customExtraSubPagePosts[parentId] = [];
-          }
-          if (!customExtraSubPagePosts[parentId][customCardOffset]) {
-            customExtraSubPagePosts[parentId][customCardOffset] = {
-              heading: newPostObj.title,
-              detail: cardDetailOverride || newPostObj.detail || "",
-              image: cardImageOverride || newPostObj.image || "",
-              posts: []
-            };
-          }
-          const targetCard = customExtraSubPagePosts[parentId][customCardOffset];
-          const updatedPosts = Array.isArray(targetCard.posts) ? [...targetCard.posts] : [];
-          updatedPosts.push(newPostObj);
-          customExtraSubPagePosts[parentId][customCardOffset] = {
-            ...targetCard,
-            detail: cardDetailOverride || targetCard.detail || "",
-            image: cardImageOverride || targetCard.image || "",
-            posts: updatedPosts
-          };
-          saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
-        }
+        customExtraSubPagePosts[parentId].push({
+          heading: newPostObj.title,
+          detail: cardDetailOverride || newPostObj.detail || "",
+          image: cardImageOverride || newPostObj.image || "",
+          posts: [newPostObj]
+        });
+        saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
+        return;
       }
+
+      updateLevel2CardMetadata(parentId, cardIndex, (origCard) => {
+        const existingPosts =
+          Array.isArray(origCard.posts)
+            ? [...origCard.posts]
+            : origCard.heading || origCard.detail
+              ? [
+                  {
+                    title: origCard.heading || "တရားပိုဒ် (၁)",
+                    detail: origCard.detail || "",
+                    fileName: "dhamma_note.txt",
+                    content: origCard.detail || ""
+                  }
+                ]
+              : [];
+        existingPosts.push(newPostObj);
+        return {
+          ...origCard,
+          image: origCard.image || cardImageOverride || "",
+          posts: existingPosts
+        };
+      });
     }
 
     window.handleAdminSubPageAddPostCard = function (event) {
@@ -6374,6 +6929,7 @@ with check (true);</pre>
       const lbl = document.getElementById("adminSubPagePostImgLabel");
       if (lbl) lbl.textContent = "ပုံရွေးချယ်ရန် (Optional)";
 
+      window.renderAdminSubPageLevel2CardsList();
       window.populateAdminSubPageCardSlotSelect();
       window.renderAdminSubPagePostsPdfList();
       refreshAllViews();
@@ -6550,68 +7106,13 @@ with check (true);</pre>
           pdfUrl: newPdfUrl
         };
 
-        const nextCardImg = clearEditSubPagePostImageFlag
-          ? ""
-          : pendingEditSubPagePostImageDataUrl || mergedCard.image || "";
-
         return {
           ...mergedCard,
-          heading:
-            Array.isArray(origCardObj.posts) && origCardObj.posts.length > 0
-              ? mergedCard.heading
-              : newTitle,
-          detail:
-            Array.isArray(origCardObj.posts) && origCardObj.posts.length > 0
-              ? mergedCard.detail
-              : newDetail,
-          image: nextCardImg,
           posts: updatedPosts
         };
       };
 
-      if (defaultItem) {
-        const baseCount = Array.isArray(defaultItem.highlights) ? defaultItem.highlights.length : 0;
-        if (cardIndex < baseCount) {
-          const prevOv = extraGridOverrides[parentId] || {};
-          const prevHighlightsMap =
-            prevOv && typeof prevOv.highlightsMap === "object" && prevOv.highlightsMap !== null
-              ? prevOv.highlightsMap
-              : {};
-          const origCard = defaultItem.highlights[cardIndex] || {};
-          const currentMerged = { ...origCard, ...(prevHighlightsMap[cardIndex] || {}) };
-          prevHighlightsMap[cardIndex] = updateCardPostsList(currentMerged);
-          extraGridOverrides[parentId] = {
-            ...prevOv,
-            highlightsMap: prevHighlightsMap
-          };
-          saveExtraGridOverridesToLocalStorage(extraGridOverrides);
-        } else {
-          const customCardOffset = cardIndex - baseCount;
-          if (Array.isArray(customExtraSubPagePosts[parentId]) && customExtraSubPagePosts[parentId][customCardOffset]) {
-            customExtraSubPagePosts[parentId][customCardOffset] = updateCardPostsList(
-              customExtraSubPagePosts[parentId][customCardOffset]
-            );
-            saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
-          }
-        }
-      } else if (customItemIdx !== -1) {
-        const customParent = customExtraGridItems[customItemIdx];
-        const baseCount = Array.isArray(customParent.highlights) ? customParent.highlights.length : 0;
-        if (cardIndex < baseCount) {
-          customExtraGridItems[customItemIdx].highlights[cardIndex] = updateCardPostsList(
-            customParent.highlights[cardIndex]
-          );
-          saveCustomExtraGridItemsToLocalStorage(customExtraGridItems);
-        } else {
-          const customCardOffset = cardIndex - baseCount;
-          if (Array.isArray(customExtraSubPagePosts[parentId]) && customExtraSubPagePosts[parentId][customCardOffset]) {
-            customExtraSubPagePosts[parentId][customCardOffset] = updateCardPostsList(
-              customExtraSubPagePosts[parentId][customCardOffset]
-            );
-            saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
-          }
-        }
-      }
+      updateLevel2CardMetadata(parentId, cardIndex, updateCardPostsList);
 
       syncAllAppConfigToCloud({
         extraGridOverrides,
@@ -6621,6 +7122,7 @@ with check (true);</pre>
       });
 
       window.cancelAdminSubPageEditPostCard();
+      window.renderAdminSubPageLevel2CardsList();
       window.populateAdminSubPageCardSlotSelect();
       window.renderAdminSubPagePostsPdfList();
       refreshAllViews();
@@ -6628,68 +7130,26 @@ with check (true);</pre>
     };
 
     window.deleteAdminSubPagePostItem = function (parentId, cardIndex, postIndex = 0) {
-      const defaultItem = DEFAULT_EXTRA_DRAWER_GRID_ITEMS.find((d) => d.id === parentId);
-      const customItemIdx = customExtraGridItems.findIndex((c) => c.id === parentId);
-
       const removePostAtIndex = (cardObj) => {
-        const list = Array.isArray(cardObj.posts) ? [...cardObj.posts] : [];
+        const list = Array.isArray(cardObj.posts)
+          ? [...cardObj.posts]
+          : cardObj.heading || cardObj.detail
+            ? [
+                {
+                  title: cardObj.heading || `တရားပိုဒ် (${postIndex + 1})`,
+                  detail: cardObj.detail || "",
+                  fileName: "dhamma_note.txt",
+                  content: cardObj.detail || ""
+                }
+              ]
+            : [];
         if (list.length > 0 && postIndex >= 0 && postIndex < list.length) {
           list.splice(postIndex, 1);
-          return { ...cardObj, posts: list };
         }
-        return { ...cardObj, heading: "", detail: "", posts: [] };
+        return { ...cardObj, posts: list };
       };
 
-      if (defaultItem) {
-        const baseCount = Array.isArray(defaultItem.highlights) ? defaultItem.highlights.length : 0;
-        if (cardIndex < baseCount) {
-          const prevOv = extraGridOverrides[parentId] || {};
-          const prevHighlightsMap =
-            prevOv && typeof prevOv.highlightsMap === "object" && prevOv.highlightsMap !== null
-              ? prevOv.highlightsMap
-              : {};
-          const origCard = defaultItem.highlights[cardIndex] || {};
-          const currentMerged = { ...origCard, ...(prevHighlightsMap[cardIndex] || {}) };
-          if (!Array.isArray(currentMerged.posts)) {
-            currentMerged.posts = [
-              {
-                title: currentMerged.heading || `တရားပိုဒ် (${postIndex + 1})`,
-                detail: currentMerged.detail || "",
-                fileName: "dhamma_note.txt",
-                content: currentMerged.detail || ""
-              }
-            ];
-          }
-          prevHighlightsMap[cardIndex] = removePostAtIndex(currentMerged);
-          extraGridOverrides[parentId] = { ...prevOv, highlightsMap: prevHighlightsMap };
-          saveExtraGridOverridesToLocalStorage(extraGridOverrides);
-        } else {
-          const customCardOffset = cardIndex - baseCount;
-          if (Array.isArray(customExtraSubPagePosts[parentId]) && customExtraSubPagePosts[parentId][customCardOffset]) {
-            customExtraSubPagePosts[parentId][customCardOffset] = removePostAtIndex(
-              customExtraSubPagePosts[parentId][customCardOffset]
-            );
-            saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
-          }
-        }
-      } else if (customItemIdx !== -1) {
-        const customParent = customExtraGridItems[customItemIdx];
-        const baseCount = Array.isArray(customParent.highlights) ? customParent.highlights.length : 0;
-        if (cardIndex < baseCount) {
-          customExtraGridItems[customItemIdx].highlights[cardIndex] = removePostAtIndex(
-            customParent.highlights[cardIndex]
-          );
-          saveCustomExtraGridItemsToLocalStorage(customExtraGridItems);
-        } else {
-          const customCardOffset = cardIndex - baseCount;
-          if (Array.isArray(customExtraSubPagePosts[parentId]) && customExtraSubPagePosts[parentId][customCardOffset]) {
-            customExtraSubPagePosts[parentId][customCardOffset] = removePostAtIndex(
-              customExtraSubPagePosts[parentId][customCardOffset]
-            );
-            saveCustomExtraSubPagePostsToLocalStorage(customExtraSubPagePosts);
-          }
-        }
-      }
+      updateLevel2CardMetadata(parentId, cardIndex, removePostAtIndex);
 
       delete extraSubPagePdfLinks[`${parentId}::${cardIndex}::${postIndex}`];
       saveExtraSubPagePdfLinksToLocalStorage(extraSubPagePdfLinks);
@@ -6701,6 +7161,7 @@ with check (true);</pre>
         extraSubPagePdfLinks
       });
 
+      window.renderAdminSubPageLevel2CardsList();
       window.populateAdminSubPageCardSlotSelect();
       window.renderAdminSubPagePostsPdfList();
       refreshAllViews();
